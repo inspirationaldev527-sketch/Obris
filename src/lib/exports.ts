@@ -282,7 +282,7 @@ export async function downloadBulkTicketsZip(
 
   zip.file('tickets-manifest.csv', csvRows.join('\n'));
   const content = await zip.generateAsync({ type: 'blob' });
-  triggerDownload(content, `orbispass-tickets-${tickets.length}.zip`);
+  triggerDownload(content, `team-ticketing-tickets-${tickets.length}.zip`);
 }
 
 export function exportTicketsCsv(tickets: TicketRecord[], filename = 'tickets-export.csv'): void {
@@ -350,7 +350,7 @@ export function exportReportWorkbook(
     byGate: Record<string, unknown>[];
     byScanner: Record<string, unknown>[];
   },
-  filename = 'orbispass-analytics-report.xlsx'
+  filename = 'team-ticketing-analytics-report.xlsx'
 ): void {
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(report.byEvent), 'Events Summary');
@@ -360,7 +360,7 @@ export function exportReportWorkbook(
   XLSX.writeFile(wb, filename);
 }
 
-export function exportReportCsv(rows: Record<string, unknown>[], filename = 'orbispass-report.csv'): void {
+export function exportReportCsv(rows: Record<string, unknown>[], filename = 'team-ticketing-report.csv'): void {
   if (!rows.length) return;
   const keys = Object.keys(rows[0]);
   const lines = [keys.join(',')];
@@ -437,7 +437,7 @@ export function exportReportPdf(
     y += 6;
   }
 
-  doc.save('orbispass-analytics-report.pdf');
+  doc.save('team-ticketing-analytics-report.pdf');
 }
 
 export function downloadOrderReceiptPdf(order: TicketOrder, tickets: TicketRecord[], branding: BrandingConfig): void {
@@ -520,7 +520,7 @@ export function downloadOrderReceiptPdf(order: TicketOrder, tickets: TicketRecor
   doc.save(`${order.order_reference}-receipt.pdf`);
 }
 
-export function exportSalesCsv(orders: TicketOrder[], filename = 'orbispass-online-sales.csv'): void {
+export function exportSalesCsv(orders: TicketOrder[], filename = 'team-ticketing-online-sales.csv'): void {
   const headers = [
     'Order Reference',
     'Payment Reference',
@@ -563,7 +563,7 @@ export function exportSalesCsv(orders: TicketOrder[], filename = 'orbispass-onli
   triggerDownload(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), filename);
 }
 
-export function exportSalesExcel(orders: TicketOrder[], filename = 'orbispass-online-sales.xlsx'): void {
+export function exportSalesExcel(orders: TicketOrder[], filename = 'team-ticketing-online-sales.xlsx'): void {
   const rows = orders.map((o) => ({
     'Order Reference': o.order_reference,
     'Payment Reference': o.payment_reference,

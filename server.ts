@@ -2368,7 +2368,7 @@ app.put('/api/settings', requireAuth, requireAdmin, (req: AuthenticatedRequest, 
         updated_at = ?
        WHERE id = 1`
     ).run(
-      body.platform_name !== undefined ? String(body.platform_name).trim() || 'OrbisPass' : String(current.platform_name),
+      body.platform_name !== undefined ? String(body.platform_name).trim() || 'TEAM TICKETING' : String(current.platform_name),
       body.platform_logo_url !== undefined ? String(body.platform_logo_url) : String(current.platform_logo_url),
       body.currency !== undefined ? String(body.currency) : String(current.currency),
       body.currency_symbol !== undefined ? String(body.currency_symbol) : String(current.currency_symbol),
@@ -2663,7 +2663,7 @@ async function generateOrderTicketsPdfBase64(
   settings: Record<string, unknown>
 ): Promise<string> {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const platformName = String(settings.platform_name || 'OrbisPass');
+  const platformName = String(settings.platform_name || 'TEAM TICKETING');
   const currencySymbol = String(settings.currency_symbol || '₦');
 
   for (let idx = 0; idx < tickets.length; idx++) {
@@ -2721,7 +2721,7 @@ async function sendOrderConfirmationEmail(
 ): Promise<void> {
   const settings = getSettingsRow();
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
-  const platformName = String(settings.platform_name || 'OrbisPass');
+  const platformName = String(settings.platform_name || 'TEAM TICKETING');
   const currencySymbol = String(settings.currency_symbol || '₦');
   const now = new Date().toISOString();
   const myTicketsUrl = `${origin}/?view=my-tickets&ref=${encodeURIComponent(String(order.order_reference))}&email=${encodeURIComponent(String(order.customer_email))}`;
@@ -3847,7 +3847,7 @@ async function startServer() {
   }
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`OrbisPass server listening on http://0.0.0.0:${PORT}`);
+    console.log(`TEAM TICKETING server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

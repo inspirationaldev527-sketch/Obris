@@ -140,7 +140,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ events, branding }) =>
               </button>
               <button
                 type="button"
-                onClick={() => exportReportCsv(report.byEvent, 'orbispass-events-report.csv')}
+                onClick={() => exportReportCsv(report.byEvent, 'team-ticketing-events-report.csv')}
                 className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] hover:border-[#F58220] text-[#171717] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 text-[#F58220]" />

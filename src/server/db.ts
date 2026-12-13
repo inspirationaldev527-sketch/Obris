@@ -197,7 +197,7 @@ function initSchema(db: DatabaseSync): void {
 
     CREATE TABLE IF NOT EXISTS system_settings (
       id INTEGER PRIMARY KEY CHECK(id = 1),
-      platform_name TEXT NOT NULL DEFAULT 'OrbisPass',
+      platform_name TEXT NOT NULL DEFAULT 'TEAM TICKETING',
       platform_logo_url TEXT NOT NULL DEFAULT '',
       currency TEXT NOT NULL DEFAULT 'NGN',
       currency_symbol TEXT NOT NULL DEFAULT '₦',
@@ -211,8 +211,8 @@ function initSchema(db: DatabaseSync): void {
       scanner_allow_manual_id INTEGER NOT NULL DEFAULT 1,
       scanner_allow_image_upload INTEGER NOT NULL DEFAULT 1,
       email_enabled INTEGER NOT NULL DEFAULT 0,
-      email_sender_name TEXT NOT NULL DEFAULT 'OrbisPass Ticketing',
-      email_sender_address TEXT NOT NULL DEFAULT 'tickets@orbispass.local',
+      email_sender_name TEXT NOT NULL DEFAULT 'TEAM TICKETING',
+      email_sender_address TEXT NOT NULL DEFAULT 'tickets@teamticketing.local',
       smtp_host TEXT NOT NULL DEFAULT '',
       pdf_paper_size TEXT NOT NULL DEFAULT 'A4',
       pdf_include_terms INTEGER NOT NULL DEFAULT 1,
@@ -301,6 +301,9 @@ function initSchema(db: DatabaseSync): void {
   db.prepare(`
     INSERT OR IGNORE INTO system_settings (id, updated_at) VALUES (1, ?)
   `).run(now);
+  db.exec(`UPDATE system_settings SET platform_name = 'TEAM TICKETING' WHERE id = 1 AND platform_name = 'OrbisPass';`);
+  db.exec(`UPDATE system_settings SET email_sender_name = 'TEAM TICKETING' WHERE id = 1 AND email_sender_name = 'OrbisPass Ticketing';`);
+  db.exec(`UPDATE system_settings SET email_sender_address = 'tickets@teamticketing.local' WHERE id = 1 AND email_sender_address = 'tickets@orbispass.local';`);
 }
 
 export function withTransaction<T>(fn: (db: DatabaseSync) => T): T {

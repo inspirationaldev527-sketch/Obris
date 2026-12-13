@@ -75,7 +75,7 @@ export default function App() {
     adminConfigured: true,
     envPasscodeActive: false,
     branding: {
-      platformName: 'OrbisPass',
+      platformName: 'TEAM TICKETING',
       platformLogoUrl: '',
       currency: 'NGN',
       currencySymbol: '₦',

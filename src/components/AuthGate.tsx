@@ -72,7 +72,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <QrCode className="w-6 h-6" />
             </div>
             <span className="font-display text-2xl font-bold tracking-tight whitespace-nowrap">
-              {branding.platformName || 'OrbisPass'}
+              {branding.platformName || 'TEAM TICKETING'}
             </span>
           </div>
 
