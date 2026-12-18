@@ -3851,4 +3851,22 @@ async function startServer() {
   });
 }
 
-startServer();
+if (process.env.VERCEL) {
+  app.use((err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (err) {
+      console.error('Express request error:', err);
+      if (!res.headersSent) {
+        res.status(400).json({ error: 'Invalid request payload or payload too large.' });
+      }
+      return;
+    }
+    next();
+  });
+}
+
+export { app };
+
+if (!process.env.VERCEL) {
+  startServer();
+}
+
